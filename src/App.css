@@ -1,4 +1,3 @@
-/* Базовые настройки и сброс отступов */
 * {
     margin: 0;
     padding: 0;
@@ -6,16 +5,36 @@
 }
 
 body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Onest', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     background-color: #ffffff;
-    color: #111111;
-    line-height: 1.5;
+    color: var(--ink);
+    line-height: 1.55;
     overflow-x: hidden;
 }
 
 a {
     text-decoration: none;
     color: inherit;
+}
+
+:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+}
+
+/* Ссылки-действия: подчёркивание вместо стрелок */
+.text-link {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 500;
+    padding-bottom: 3px;
+    border-bottom: 1px solid var(--ink);
+    transition: border-color 0.3s ease, color 0.3s ease;
+}
+
+.text-link:hover {
+    color: var(--olive);
+    border-color: var(--olive);
 }
 
 /* Шапка */
@@ -52,29 +71,32 @@ a {
     display: block;
     width: 24px;
     height: 1.5px;
-    background-color: #111111;
+    background-color: var(--ink);
 }
 
-/* Выдвижное меню (оливково-серый цвет как на референсе) */
+/* Выдвижное меню */
 .menu-overlay {
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     height: 100vh;
-    background-color: #848871; /* Тот самый приглушенный оттенок со скриншота */
-    color: #111111;
+    background-color: var(--olive);
+    color: var(--ink);
     z-index: 999;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     padding: 30px 5%;
     transform: translateY(-100%);
-    transition: transform 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+    visibility: hidden; /* закрытое меню не попадает в Tab-навигацию */
+    transition: transform 0.5s cubic-bezier(0.77, 0, 0.175, 1), visibility 0s linear 0.5s;
 }
 
 .menu-overlay.active {
     transform: translateY(0);
+    visibility: visible;
+    transition: transform 0.5s cubic-bezier(0.77, 0, 0.175, 1), visibility 0s;
 }
 
 .menu-header {
@@ -86,9 +108,10 @@ a {
 .close-btn {
     background: none;
     border: none;
-    font-size: 24px;
+    font: inherit;
+    font-size: 14px;
     cursor: pointer;
-    color: #111111;
+    color: var(--ink);
 }
 
 .menu-links {
@@ -100,17 +123,12 @@ a {
     font-size: clamp(2rem, 5vw, 4rem);
     font-weight: 400;
     padding: 15px 0;
-    border-bottom: 1px solid rgba(17, 17, 17, 0.25);
+    border-bottom: 1px solid var(--line);
     transition: padding-left 0.3s ease;
 }
 
 .menu-item:first-child {
-    border-top: 1px solid rgba(17, 17, 17, 0.25);
-}
-
-.menu-item sup {
-    font-size: 14px;
-    margin-right: 10px;
+    border-top: 1px solid var(--line);
 }
 
 .menu-item:hover {
@@ -128,7 +146,7 @@ a {
     gap: 20px;
 }
 
-/* Секция 1: Асимметричный блок */
+/* О студии */
 .approach-section {
     display: grid;
     grid-template-columns: 1fr 1.2fr;
@@ -166,23 +184,13 @@ a {
 }
 
 .text-block p {
-    font-size: 13px;
-    color: #555555;
+    font-size: 14px;
+    color: var(--muted);
     margin-bottom: 16px;
 }
 
-.arrow-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    font-size: 13px;
-    font-weight: 500;
+.text-block .text-link {
     margin-top: 10px;
-    transition: gap 0.3s ease;
-}
-
-.arrow-link:hover {
-    gap: 20px;
 }
 
 .small-img-wrapper {
@@ -197,11 +205,24 @@ a {
     display: block;
 }
 
+/* Проекты */
 .projects-section {
     display: grid;
     grid-template-columns: 1fr 1.3fr;
     gap: 40px;
     padding: 60px 5% 120px 5%;
+}
+
+.projects-section.flip {
+    grid-template-columns: 1.3fr 1fr;
+}
+
+.projects-section.flip .project-col-left {
+    order: 2;
+}
+
+.projects-section.flip .project-col-right {
+    order: 1;
 }
 
 .project-col-left {
@@ -229,40 +250,170 @@ a {
 }
 
 .project-info p {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 20px;
+}
+
+.project-meta {
+    margin-bottom: 24px;
     font-size: 13px;
-    color: #555555;
-    margin-bottom: 15px;
+}
+
+.project-meta div {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 8px 0;
+    border-bottom: 1px solid #e6e6e6;
+}
+
+.project-meta dt {
+    color: #777777;
 }
 
 .project-img-2 {
     width: 100%;
     height: 680px;
     object-fit: cover;
+    display: block;
 }
 
+/* Услуги / этапы работы */
 .dark-showcase {
     position: relative;
     width: 100%;
-    height: 85vh;
+    min-height: 85vh;
     background-color: #0d0d0d;
+    color: #ffffff;
     overflow: hidden;
+    display: flex;
 }
 
-.dark-showcase img {
+.dark-showcase > img {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    opacity: 0.75;
+    opacity: 0.5;
 }
 
-.dark-overlay-text {
-    position: absolute;
-    top: 40px;
-    left: 5%;
-    color: #ffffff;
-    font-size: 13px;
-    letter-spacing: 0.15em;
+.dark-content {
+    position: relative;
     z-index: 2;
+    width: 100%;
+    padding: 40px 5% 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 80px;
+}
+
+.dark-content h2 {
+    font-size: 28px;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+}
+
+.stages {
+    list-style: decimal inside;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    font-size: 13px;
+}
+
+.stages li {
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.stages h3 {
+    display: inline;
+    font-size: 18px;
+    font-weight: 400;
+}
+
+.stages p {
+    margin-top: 10px;
+    max-width: 320px;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Контакты */
+.contact-section {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 60px;
+    padding: 120px 5%;
+}
+
+.contact-intro h2 {
+    font-size: 28px;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+}
+
+.contact-intro p {
+    max-width: 380px;
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 24px;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    max-width: 520px;
+}
+
+.contact-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 13px;
+    color: #777777;
+}
+
+.contact-form input,
+.contact-form textarea {
+    font: inherit;
+    font-size: 16px;
+    color: var(--ink);
+    background: none;
+    border: none;
+    border-bottom: 1px solid var(--ink);
+    padding: 6px 0 10px;
+    border-radius: 0;
+    resize: vertical;
+}
+
+.contact-form input:focus-visible,
+.contact-form textarea:focus-visible {
+    outline: none;
+    border-bottom-color: var(--olive);
+    box-shadow: 0 1px 0 var(--olive);
+}
+
+.submit-btn {
+    align-self: flex-start;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    color: #ffffff;
+    background: var(--ink);
+    border: 1px solid var(--ink);
+    padding: 14px 28px;
+    cursor: pointer;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.submit-btn:hover {
+    background: transparent;
+    color: var(--ink);
 }
 
 .footer {
@@ -276,8 +427,17 @@ a {
 
 @media (max-width: 768px) {
     .approach-section,
-    .projects-section {
+    .projects-section,
+    .projects-section.flip,
+    .contact-section {
         grid-template-columns: 1fr;
+    }
+    .projects-section.flip .project-col-left,
+    .projects-section.flip .project-col-right {
+        order: 0;
+    }
+    .project-col-left {
+        align-items: stretch;
     }
     .small-img-wrapper,
     .project-img-1,
@@ -288,5 +448,11 @@ a {
     .img-tall,
     .project-img-2 {
         height: 400px;
+    }
+    .stages {
+        grid-template-columns: 1fr;
+    }
+    .contact-section {
+        padding: 80px 5%;
     }
 }
