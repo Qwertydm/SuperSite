@@ -197,7 +197,6 @@ a {
     display: block;
 }
 
-/* Секция 2: Витрина проектов */
 .projects-section {
     display: grid;
     grid-template-columns: 1fr 1.3fr;
@@ -241,7 +240,6 @@ a {
     object-fit: cover;
 }
 
-/* Секция 3: Темный блок на всю ширину */
 .dark-showcase {
     position: relative;
     width: 100%;
@@ -267,7 +265,6 @@ a {
     z-index: 2;
 }
 
-/* Подвал */
 .footer {
     display: flex;
     justify-content: space-between;
@@ -277,7 +274,6 @@ a {
     border-top: 1px solid #eeeeee;
 }
 
-/* Адаптация под мобильные экраны */
 @media (max-width: 768px) {
     .approach-section,
     .projects-section {
